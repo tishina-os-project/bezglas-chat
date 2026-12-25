@@ -9,7 +9,7 @@
   "icons": [
     {
       "src": "./bezglas-icon.svg",
-      "sizes": "192x192",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },

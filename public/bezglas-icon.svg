@@ -1,34 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
-  <metadata>Based on Google Noto Color Emoji U+1F910, Copyright 2013 Google, Inc., Apache-2.0. The emoji is mirrored and combined with an original frame and hand. See LICENSE-ICONS.txt.</metadata>
-  <rect x="1" y="1" width="190" height="190" rx="40" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/>
-  <g transform="translate(192 0) scale(-1 1)">
-    <svg x="26" y="26" width="140" height="140" viewBox="0 0 128 128">
-      <defs>
-        <radialGradient id="radial-gradient" cx="64" cy="-1160" fx="64" fy="-1160" r="56.96" gradientTransform="translate(0 -1096) scale(1 -1)" gradientUnits="userSpaceOnUse">
-          <stop offset=".5" stop-color="#fde030"/>
-          <stop offset=".92" stop-color="#f7c02b"/>
-          <stop offset="1" stop-color="#f4a223"/>
-        </radialGradient>
-      </defs>
-      <g>
-        <path id="face" d="M64,119.9c-27.9,0-58-17.5-58-55.9S36.1,8.1,64,8.1c15.5,0,29.8,5.1,40.4,14.4,11.5,10.2,17.6,24.6,17.6,41.5s-6.1,31.2-17.6,41.4c-10.6,9.3-25,14.5-40.4,14.5Z" style="fill: url(#radial-gradient); stroke-width: 0;"/>
-        <path d="M111.89,30.77c5.33,8.6,8.11,18.84,8.11,30.23,0,16.9-6.1,31.2-17.6,41.4-10.6,9.3-25,14.5-40.4,14.5-18.06,0-37.04-7.35-48.18-22.94,10.76,17.66,30.99,25.94,50.18,25.94,15.4,0,29.8-5.2,40.4-14.5,11.5-10.2,17.6-24.5,17.6-41.4,0-12.74-3.47-24.06-10.11-33.23Z" style="fill: #eb8f00; stroke-width: 0;"/>
-      </g>
-      <path d="M121.21,94.58l-8.78-6.68c-1.82-1.38-4.16-1.52-6.09-.61-.08-.1-2.7-2.2-2.7-2.2-1.55-1.23-2.46-3.11-2.46-5.09v-2.55c0-1.42-1.15-2.58-2.58-2.58h-3.33c-1.42,0-2.58,1.15-2.58,2.58v3.4c0,1.42-1.15,2.58-2.58,2.58h-3.33c-1.42,0-2.58-1.15-2.58-2.58v-3.4c0-1.42-1.15-2.58-2.58-2.58h-3.33c-1.42,0-2.58,1.15-2.58,2.58v3.4c0,1.42-1.15,2.58-2.58,2.58h-3.33c-1.42,0-2.58-1.15-2.58-2.58v-3.4c0-1.42-1.15-2.58-2.58-2.58h-3.33c-1.42,0-2.58,1.15-2.58,2.58v3.4c0,1.42-1.15,2.58-2.58,2.58h-3.33c-1.42,0-2.58-1.15-2.58-2.58v-3.4c0-1.42-1.15-2.58-2.58-2.58h-3.33c-1.42,0-2.58,1.15-2.58,2.58v3.4c0,1.42-1.15,2.58-2.58,2.58h-3.33c-1.42,0-2.58-1.15-2.58-2.58v-3.4c0-1.42-1.15-2.58-2.58-2.58h-3.33c-1.42,0-2.58,1.15-2.58,2.58v9.27c0,1.42,1.15,2.58,2.58,2.58h3.33c1.42,0,2.58,1.15,2.58,2.58v2.14c0,1.42,1.15,2.58,2.58,2.58h3.33c1.42,0,2.58-1.15,2.58-2.58v-2.14c0-1.42,1.15-2.58,2.58-2.58h3.33c1.42,0,2.58,1.15,2.58,2.58v2.14c0,1.42,1.15,2.58,2.58,2.58h3.33c1.42,0,2.58-1.15,2.58-2.58v-2.14c0-1.42,1.15-2.58,2.58-2.58h3.33c1.42,0,2.58,1.15,2.58,2.58v2.14c0,1.42,1.15,2.58,2.58,2.58h3.33c1.42,0,2.58-1.15,2.58-2.58v-2.14c0-1.42,1.15-2.58,2.58-2.58h3.33c1.42,0,2.58,1.15,2.58,2.58v2.14c0,1.42,1.15,2.58,2.58,2.58h3.33c1.42,0,2.58-1.15,2.58-2.58v-2.14c0-1.42,1.15-2.58,2.58-2.58,0,0,1.84-.28,3.29.75,0,0,3.25,2.56,3.29,2.59-.76,2.32-.04,4.96,2.02,6.52l8.78,6.68c2.59,1.97,6.3,1.47,8.27-1.13l1.42-1.87c1.96-2.6,1.46-6.29-1.13-8.27ZM109.07,96.17c-.79,1.05-2.28,1.25-3.32.45-.52-.4-.84-.97-.92-1.56-.08-.61.07-1.24.46-1.76l1.9-2.5c.79-1.05,2.28-1.25,3.32-.45.52.4.84.97.92,1.56.08.61-.07,1.24-.46,1.76l-1.9,2.5ZM118.69,100.29l-1.17,1.54c-.89,1.17-2.57,1.4-3.74.51l-1.69-1.28c-1.17-.89-1.4-2.57-.51-3.74l1.18-1.54c.89-1.17,2.57-1.4,3.74-.51l1.67,1.27c1.18.9,1.41,2.57.51,3.75Z" style="fill: #616161; stroke-width: 0;"/>
-      <g>
-        <g>
-          <path d="M83.77,39.15h0c3.69,0,7.04,4.33,7.04,11.5,0,7.17-3.35,11.5-7.04,11.5h0c-3.69,0-7.04-4.33-7.04-11.5,0-7.17,3.35-11.5,7.04-11.5Z" style="fill: #422b0d; stroke-width: 0;"/>
-          <path d="M44.23,39.15h0c-3.69,0-7.04,4.33-7.04,11.5s3.35,11.5,7.04,11.5h0c3.69,0,7.04-4.33,7.04-11.5s-3.35-11.5-7.04-11.5Z" style="fill: #422b0d; stroke-width: 0;"/>
-        </g>
-        <g id="peepers">
-          <path d="M43.89,43.71h0c-1.03-.72-2.58-.49-3.58.95s-.67,2.97.36,3.69h0c1.03.72,2.58.49,3.58-.95,1-1.45.67-2.97-.36-3.69Z" style="fill: #896024; stroke-width: 0;"/>
-        </g>
-        <g id="peepers-2" data-name="peepers">
-          <path d="M83.22,43.87h0c-1.03-.72-2.58-.49-3.58.95-1,1.45-.67,2.97.36,3.69h0c1.03.72,2.58.49,3.58-.95,1-1.45.67-2.97-.36-3.69Z" style="fill: #896024; stroke-width: 0;"/>
-        </g>
-      </g>
-    </svg>
-  </g>
-  <path d="M12 158 L20 149 Q23 145 29 144 L36 141 L43 134 Q46 131 49 134 Q51 136 48 139 L44 144 L49 143 Q53 143 53 147 Q53 150 49 151 L41 154 Q37 159 32 161 L22 166 Z" fill="#ffe0ad" stroke="#8c552d" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M30 146 L36 150 M36 141 L41 145" fill="none" stroke="#c98f59" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Bezglas Chat Official Icon</title>
+  <desc>Original vector icon created for Bezglas Chat / Tishina-OS Project on 2026-12-25. All rights reserved to Tishina-OS Project.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="8"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".28"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="3" y="3" width="506" height="506" rx="112" fill="url(#background)" stroke="#60a5fa" stroke-width="6"/>
+  <path d="M256 70 C208 101 151 115 83 126 V236 C83 331 143 396 256 444 C369 396 429 331 429 236 V126 C361 115 304 101 256 70 Z" fill="url(#shield)" filter="url(#shadow)"/>
+  <path d="M218 206 H342 Q366 206 366 230 V287 Q366 310 344 310 H337 L350 337 Q352 344 345 341 L300 316 H218 Q194 316 194 292 V230 Q194 206 218 206 Z" fill="#60a5fa"/>
+  <path d="M170 166 H298 Q322 166 322 190 V254 Q322 278 298 278 H219 L168 306 Q161 310 164 302 L175 278 H170 Q146 278 146 254 V190 Q146 166 170 166 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
 </svg>
