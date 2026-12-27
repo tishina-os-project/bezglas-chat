@@ -1807,6 +1807,11 @@ a {
   display: flex;
   align-items: center;
   gap: 11px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-person > div {
   min-width: 0;
 }
 
@@ -2077,6 +2082,7 @@ a {
   }
   .chat-header {
     min-height: 66px;
+    gap: 8px;
     padding: 9px 10px;
   }
   .chat-avatar {
