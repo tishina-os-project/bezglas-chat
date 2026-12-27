@@ -1,3 +1,4 @@
+﻿/*! Създадено и сглобено от Георги Пенчев върху основата на софтуер с отворен код / Created and assembled by Georgi Penchev using open-source components */
 import type { LanguageCode } from '@/i18n';
 
 export interface LegalSection {

@@ -1,3 +1,4 @@
+﻿/*! Създадено и сглобено от Георги Пенчев върху основата на софтуер с отворен код / Created and assembled by Georgi Penchev using open-source components */
 import {
   useEffect,
   useMemo,
@@ -72,6 +73,7 @@ export default function ChatTab() {
   const [contacts, setContacts] = useState<Contact[]>(savedRooms.contacts);
   const [roomsStorageError, setRoomsStorageError] = useState(savedRooms.error);
   const [selectedHandle, setSelectedHandle] = useState('');
+  const [roomsPanelOpen, setRoomsPanelOpen] = useState(true);
   const [displayName, setDisplayName] = useState('');
   const [addOpen, setAddOpen] = useState(false);
   const [nickname, setNickname] = useState('');
@@ -94,8 +96,35 @@ export default function ChatTab() {
   const longPressTriggeredRef = useRef(false);
   const suppressNextClickRef = useRef(false);
   const deletingHandleRef = useRef('');
+  const roomSwipeRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const { language, t } = useLanguage();
   const dateLocale = LANGUAGES.find((item) => item.code === language)?.locale;
+
+  const startRoomSwipe = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'touch') return;
+    roomSwipeRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      pointerId: event.pointerId,
+    };
+  };
+
+  const finishRoomSwipe = (event: ReactPointerEvent<HTMLElement>) => {
+    const start = roomSwipeRef.current;
+    roomSwipeRef.current = null;
+    if (!start || start.pointerId !== event.pointerId || event.pointerType !== 'touch') return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.5) return;
+
+    if (deltaX < 0) setRoomsPanelOpen(false);
+    if (deltaX > 0) setRoomsPanelOpen(true);
+  };
+
+  const cancelRoomSwipe = () => {
+    roomSwipeRef.current = null;
+  };
 
   const handles = useMemo(() => contacts.map((contact) => contact.handle), [contacts]);
   const { rooms, send, wipe, wipeAll } = useSealedRooms(handles);
@@ -367,8 +396,23 @@ export default function ChatTab() {
         <HeaderTools />
       </header>
 
-      <main className="messenger">
-        <aside className="messenger-sidebar">
+      <main
+        className={`messenger ${roomsPanelOpen ? '' : 'sidebar-hidden'}`}
+        onPointerDown={startRoomSwipe}
+        onPointerMove={(event) => {
+          const start = roomSwipeRef.current;
+          if (!start || start.pointerId !== event.pointerId) return;
+          if (Math.abs(event.clientX - start.x) > 10) {
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }
+        }}
+        onPointerUp={finishRoomSwipe}
+        onPointerCancel={cancelRoomSwipe}
+      >
+        <aside
+          className="messenger-sidebar"
+          aria-hidden={!roomsPanelOpen}
+        >
           <div className="profile-card">
             <div className="profile-avatar"><UserRound size={20} aria-hidden="true" /></div>
             <div className="profile-copy">

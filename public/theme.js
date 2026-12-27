@@ -1,3 +1,4 @@
+﻿/*! Създадено и сглобено от Георги Пенчев върху основата на софтуер с отворен код / Created and assembled by Georgi Penchev using open-source components */
 try {
   let theme = localStorage.getItem('tishina-theme');
   if (theme !== 'classic' && theme !== 'obsidian') {

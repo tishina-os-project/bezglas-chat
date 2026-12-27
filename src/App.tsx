@@ -1,3 +1,4 @@
+﻿/*! Създадено и сглобено от Георги Пенчев върху основата на софтуер с отворен код / Created and assembled by Georgi Penchev using open-source components */
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ThemeProvider } from '@/ThemeProvider';
 import { LANGUAGES } from '@/i18n';
