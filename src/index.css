@@ -1405,6 +1405,18 @@ a {
   pointer-events: none;
 }
 
+@media (pointer: coarse) {
+  .messenger,
+  .messenger-sidebar {
+    touch-action: pan-y;
+  }
+
+  .messenger-sidebar,
+  .messenger.sidebar-hidden .messenger-sidebar {
+    will-change: transform, opacity;
+  }
+}
+
 .profile-card {
   display: flex;
   align-items: center;

@@ -116,10 +116,17 @@ export default function ChatTab() {
 
     const deltaX = event.clientX - start.x;
     const deltaY = event.clientY - start.y;
-    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.5) return;
+    if (Math.abs(deltaX) < 44 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.35) return;
 
-    if (deltaX < 0) setRoomsPanelOpen(false);
-    if (deltaX > 0) setRoomsPanelOpen(true);
+    if (deltaX < 0) {
+      setRoomsPanelOpen(false);
+      return;
+    }
+
+    const messengerRect = event.currentTarget.getBoundingClientRect();
+    const startOffsetX = start.x - messengerRect.left;
+    const isOutsideSystemEdge = startOffsetX >= 24;
+    if (isOutsideSystemEdge) setRoomsPanelOpen(true);
   };
 
   const cancelRoomSwipe = () => {
@@ -402,7 +409,9 @@ export default function ChatTab() {
         onPointerMove={(event) => {
           const start = roomSwipeRef.current;
           if (!start || start.pointerId !== event.pointerId) return;
-          if (Math.abs(event.clientX - start.x) > 10) {
+          const deltaX = Math.abs(event.clientX - start.x);
+          const deltaY = Math.abs(event.clientY - start.y);
+          if (deltaX > 10 && deltaX > deltaY * 1.35) {
             event.currentTarget.setPointerCapture(event.pointerId);
           }
         }}
