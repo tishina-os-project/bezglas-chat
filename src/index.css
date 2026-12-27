@@ -1512,6 +1512,9 @@ a {
 }
 
 .add-contact-form {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   margin: 0 14px 12px;
   padding: 12px;
   border: 1px solid var(--border);
@@ -1565,6 +1568,20 @@ a {
   color: #0078d4;
   font-size: 11px;
   padding: 3px 0;
+}
+
+.room-qr {
+  align-self: center;
+  width: min(100%, 210px);
+  margin: 10px auto;
+  border: 1px solid #000;
+  background: #fff;
+}
+
+.room-qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .add-contact-form .primary-action {

@@ -1,11 +1,24 @@
 ﻿/*! Създадено и сглобено от Георги Пенчев върху основата на софтуер с отворен код / Created and assembled by Georgi Penchev using open-source components */
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ThemeProvider } from '@/ThemeProvider';
 import { LANGUAGES } from '@/i18n';
 import { LanguageProvider } from '@/LanguageProvider';
 import { useLanguage } from '@/useLanguage';
 import { LEGAL_TEXT } from '@/legal';
 import ChatTab from '@/components/ChatTab';
+
+function takeRoomInvite(): { code: string } | null {
+  const url = new URL(window.location.href);
+  const params = new URLSearchParams(url.hash.slice(1));
+  if (!params.has('room')) return null;
+  const code = params.get('room') ?? '';
+  params.delete('room');
+  url.hash = params.toString();
+  window.history.replaceState(window.history.state, '', url.href);
+  return { code };
+}
+
+const initialRoomInvite = takeRoomInvite();
 
 function reachedTermsEnd(element: HTMLElement): boolean {
   return element.scrollTop + element.clientHeight >= element.scrollHeight - 16;
@@ -126,12 +139,22 @@ function LanguageGate({ onAccept }: { onAccept: () => void }) {
 
 function AppContent() {
   const [accepted, setAccepted] = useState(false);
+  const [roomInvite, setRoomInvite] = useState(initialRoomInvite);
+
+  useEffect(() => {
+    const handleInvite = () => {
+      const invite = takeRoomInvite();
+      if (invite) setRoomInvite(invite);
+    };
+    window.addEventListener('hashchange', handleInvite);
+    return () => window.removeEventListener('hashchange', handleInvite);
+  }, []);
 
   return (
     <ThemeProvider>
       {accepted ? (
         <div className="app-content">
-          <ChatTab />
+          <ChatTab roomInvite={roomInvite} />
           <TermsDialog />
         </div>
       ) : (

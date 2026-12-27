@@ -17,6 +17,7 @@ import {
   UserRound,
   X,
 } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import HeaderTools from '@/components/HeaderTools';
 import Wordmark from '@/components/Wordmark';
 import { LANGUAGES } from '@/i18n';
@@ -69,16 +70,28 @@ function loadSavedContacts(): { contacts: Contact[]; error: boolean } {
   }
 }
 
-export default function ChatTab() {
+function RoomQrCode({ handle, label }: { handle: string; label: string }) {
+  const url = new URL(window.location.pathname, window.location.origin);
+  url.hash = new URLSearchParams({ room: handle }).toString();
+
+  return (
+    <div className="room-qr">
+      <QRCodeSVG value={url.href} size={208} level="M" marginSize={4} title={`${label} QR`} />
+    </div>
+  );
+}
+
+export default function ChatTab({ roomInvite }: { roomInvite: { code: string } | null }) {
   const [savedRooms] = useState(loadSavedContacts);
   const [contacts, setContacts] = useState<Contact[]>(savedRooms.contacts);
   const [roomsStorageError, setRoomsStorageError] = useState(savedRooms.error);
   const [selectedHandle, setSelectedHandle] = useState('');
   const [roomsPanelOpen, setRoomsPanelOpen] = useState(true);
   const [displayName, setDisplayName] = useState('');
-  const [addOpen, setAddOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(roomInvite !== null);
   const [nickname, setNickname] = useState('');
-  const [roomCode, setRoomCode] = useState('');
+  const [roomCode, setRoomCode] = useState(roomInvite?.code ?? '');
+  const [generatedRoomCode, setGeneratedRoomCode] = useState('');
   const [addError, setAddError] = useState<string | null>(null);
   const [sendError, setSendError] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
@@ -100,6 +113,15 @@ export default function ChatTab() {
   const roomSwipeRef = useRef<{ x: number; y: number } | null>(null);
   const { language, t } = useLanguage();
   const dateLocale = LANGUAGES.find((item) => item.code === language)?.locale;
+
+  useEffect(() => {
+    if (!roomInvite) return;
+    setRoomCode(roomInvite.code);
+    setGeneratedRoomCode('');
+    setAddError(null);
+    setAddOpen(true);
+    setRoomsPanelOpen(true);
+  }, [roomInvite]);
 
   const startRoomSwipe = (event: ReactTouchEvent<HTMLElement>) => {
     if (event.touches.length !== 1) {
@@ -303,6 +325,7 @@ export default function ChatTab() {
       setSelectedHandle(handle);
       setNickname('');
       setRoomCode('');
+      setGeneratedRoomCode('');
       setAddOpen(false);
     } catch (cause) {
       console.error('Could not validate the room code.', cause);
@@ -314,7 +337,9 @@ export default function ChatTab() {
     setGenerating(true);
     setAddError(null);
     try {
-      setRoomCode(await createHandle());
+      const handle = await createHandle();
+      setRoomCode(handle);
+      setGeneratedRoomCode(handle);
     } catch (cause) {
       console.error('Could not create a room code.', cause);
       setAddError(t('cannotGenerateRoomCode'));
@@ -469,7 +494,7 @@ export default function ChatTab() {
               <input
                 id="room-code"
                 value={roomCode}
-                onChange={(event) => setRoomCode(event.target.value)}
+                readOnly
                 placeholder="XXXX-XXXX-XXXX-XXXX-XXXX"
                 autoComplete="off"
                 spellCheck={false}
@@ -477,6 +502,7 @@ export default function ChatTab() {
               <button className="generate-code" type="button" onClick={generateRoomCode} disabled={generating}>
                 {generating ? t('generating') : t('generateRoomCode')}
               </button>
+              {generatedRoomCode && <RoomQrCode handle={generatedRoomCode} label={t('roomCode')} />}
               <button className="primary-action" type="submit">{t('addContact')}</button>
               {addError && <p className="field-error" role="alert">{addError}</p>}
             </form>
@@ -617,6 +643,9 @@ export default function ChatTab() {
                   <p className="wipe-confirmation" role="status">
                     {t('wipeNotice')}
                   </p>
+                )}
+                {selectedRoom?.status !== 'sealed' && (
+                  <RoomQrCode handle={selectedContact.handle} label={t('roomCode')} />
                 )}
                 {!selectedRoom?.lines.length && (
                   <p className="empty-transcript">
