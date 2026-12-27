@@ -6,6 +6,7 @@ import {
   useState,
   type FormEvent,
   type PointerEvent as ReactPointerEvent,
+  type TouchEvent as ReactTouchEvent,
 } from 'react';
 import {
   LockKeyhole,
@@ -96,37 +97,38 @@ export default function ChatTab() {
   const longPressTriggeredRef = useRef(false);
   const suppressNextClickRef = useRef(false);
   const deletingHandleRef = useRef('');
-  const roomSwipeRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const roomSwipeRef = useRef<{ x: number; y: number } | null>(null);
   const { language, t } = useLanguage();
   const dateLocale = LANGUAGES.find((item) => item.code === language)?.locale;
 
-  const startRoomSwipe = (event: ReactPointerEvent<HTMLElement>) => {
-    if (event.pointerType !== 'touch') return;
+  const startRoomSwipe = (event: ReactTouchEvent<HTMLElement>) => {
+    if (event.touches.length !== 1) {
+      roomSwipeRef.current = null;
+      return;
+    }
+    const touch = event.touches[0];
     roomSwipeRef.current = {
-      x: event.clientX,
-      y: event.clientY,
-      pointerId: event.pointerId,
+      x: touch.clientX,
+      y: touch.clientY,
     };
   };
 
-  const finishRoomSwipe = (event: ReactPointerEvent<HTMLElement>) => {
+  const finishRoomSwipe = (event: ReactTouchEvent<HTMLElement>) => {
     const start = roomSwipeRef.current;
     roomSwipeRef.current = null;
-    if (!start || start.pointerId !== event.pointerId || event.pointerType !== 'touch') return;
+    if (!start || event.changedTouches.length !== 1) return;
 
-    const deltaX = event.clientX - start.x;
-    const deltaY = event.clientY - start.y;
-    if (Math.abs(deltaX) < 44 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.35) return;
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.35) return;
 
     if (deltaX < 0) {
       setRoomsPanelOpen(false);
       return;
     }
 
-    const messengerRect = event.currentTarget.getBoundingClientRect();
-    const startOffsetX = start.x - messengerRect.left;
-    const isOutsideSystemEdge = startOffsetX >= 24;
-    if (isOutsideSystemEdge) setRoomsPanelOpen(true);
+    setRoomsPanelOpen(true);
   };
 
   const cancelRoomSwipe = () => {
@@ -394,7 +396,22 @@ export default function ChatTab() {
           : t('statusWaiting');
 
   return (
-    <div className="bezglas">
+    <div
+      className="bezglas"
+      onTouchStart={startRoomSwipe}
+      onTouchMove={(event) => {
+        const start = roomSwipeRef.current;
+        if (!start || event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        const deltaX = touch.clientX - start.x;
+        const deltaY = touch.clientY - start.y;
+        if (Math.abs(deltaY) > Math.abs(deltaX) * 1.35) {
+          roomSwipeRef.current = null;
+        }
+      }}
+      onTouchEnd={finishRoomSwipe}
+      onTouchCancel={cancelRoomSwipe}
+    >
       <header className="bezglas-top">
         <div className="bezglas-brand">
           <Wordmark size="small" />
@@ -405,18 +422,6 @@ export default function ChatTab() {
 
       <main
         className={`messenger ${roomsPanelOpen ? '' : 'sidebar-hidden'}`}
-        onPointerDown={startRoomSwipe}
-        onPointerMove={(event) => {
-          const start = roomSwipeRef.current;
-          if (!start || start.pointerId !== event.pointerId) return;
-          const deltaX = Math.abs(event.clientX - start.x);
-          const deltaY = Math.abs(event.clientY - start.y);
-          if (deltaX > 10 && deltaX > deltaY * 1.35) {
-            event.currentTarget.setPointerCapture(event.pointerId);
-          }
-        }}
-        onPointerUp={finishRoomSwipe}
-        onPointerCancel={cancelRoomSwipe}
       >
         <aside
           className="messenger-sidebar"

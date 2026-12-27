@@ -104,6 +104,8 @@ a {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
 }
 
 .app-content > .home,
@@ -958,6 +960,8 @@ a {
   display: flex;
   flex-direction: column;
   background: var(--bg);
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
 }
 
 .bezglas-top {
@@ -1377,6 +1381,7 @@ a {
   background: var(--bg);
   box-shadow: 0 10px 34px rgba(26, 39, 52, 0.12);
   touch-action: pan-y;
+  overscroll-behavior-x: none;
   transition: grid-template-columns 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
