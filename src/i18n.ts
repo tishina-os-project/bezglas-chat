@@ -1,3 +1,4 @@
+﻿/*! Създадено и сглобено от Георги Пенчев върху основата на софтуер с отворен код / Created and assembled by Georgi Penchev using open-source components */
 export const LANGUAGES = [
   { code: 'bg', nativeName: 'Български', locale: 'bg-BG' },
   { code: 'ru', nativeName: 'Русский', locale: 'ru-RU' },
